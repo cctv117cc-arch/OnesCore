@@ -1,5 +1,5 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/OnesShotSquid/OnesShotSqid.csproj" />
+    <Project Path="src/OnesShotSqid/OnesShotSqid.csproj" />
   </Folder>
 </Solution>
