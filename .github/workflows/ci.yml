@@ -1,0 +1,64 @@
+name: OnesShot build and push
+
+on:
+  pull_request:
+    branch: ["develop"]
+  workflow_dispatch:
+
+env:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+      - uses: actions/checkout@v4
+    
+      - name: set lower repo name
+      - run: echo "IMAGE_NAME_LOWER=$(echo '${{ env.IMAGE_NAME }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Build Docker Image
+        run: docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LOWER }}:latest .
+
+      - name: Xuất image ra file tar
+        run: docker save ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LOWER }}:latest -o common-dlls.tar
+
+      - name: Upload artifact cho job Push
+        uses: actions/upload-artifact@v4
+        with:
+          name: common-dlls-image
+          path: common-dlls.tar
+          retention-days: 1
+  
+  push:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Download artifact từ job Build
+        uses: actions/download-artifact@v4
+        with:
+          name: common-dlls-image
+
+      - name: Load image vào Docker
+        run: docker load -i common-dlls.tar
+
+      - name: Chuyển tên repo sang chữ thường
+        run: echo "IMAGE_NAME_LOWER=$(echo '${{ env.IMAGE_NAME }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Đăng nhập GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gắn tag và Push image
+        run: |
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+          docker tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LOWER }}:latest ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LOWER }}:$SHORT_SHA
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LOWER }}:latest
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_LOWER }}:$SHORT_SHA
