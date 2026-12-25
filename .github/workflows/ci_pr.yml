@@ -1,4 +1,4 @@
-name: OnesShot build and push
+name: OnesShot pull request build
 
 on:
   pull_request:

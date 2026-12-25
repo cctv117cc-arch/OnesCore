@@ -1,4 +1,4 @@
-name: OnesShot build and push
+name: OnesShot build and push ghcr
 
 on:
   push:
