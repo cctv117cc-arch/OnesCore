@@ -40,7 +40,7 @@ public class SqidSchemaFilter : IOpenApiSchemaTransformer
         // 
         schema.Format = null;
 
-        // 
+        // Also support ?tagIds=abc&tagIds=abc and ?tagIds=abc,def
         if (targetType == typeof(List<int>) || targetType == typeof(IEnumerable<int>) || targetType == typeof(int[]))
         {
             schema.Type = JsonSchemaType.Array;
@@ -50,7 +50,7 @@ public class SqidSchemaFilter : IOpenApiSchemaTransformer
                 Example = JsonValue.Create("B4aajs9Q")
             };
         }
-        // 
+        // tagIds=acb
         else
         {
             var isNullable = targetType == typeof(int?) || (schema.Type?.HasFlag(JsonSchemaType.Null) == true);
