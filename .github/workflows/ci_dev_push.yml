@@ -1,8 +1,8 @@
-# name: OnesShot build and push ghcr
+name: OnesShot build and push ghcr
 
-# on:
-#   push:
-#     branch: ["develop"]
+on:
+  push:
+    branch: ["develop"]
 
 # env:
 #   REGISTRY: ghcr.io
