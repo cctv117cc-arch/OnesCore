@@ -1,14 +1,14 @@
-# name: OnesShot build and push ghcr
+name: OnesShot build and push ghcr
 
-# on:
-#   push:
-#     branch: ["develop"]
+on:
+  push:
+    branch: ["develop"]
 
 # env:
 #   REGISTRY: ghcr.io
 #   IMAGE_NAME: ${{ github.repository }}
 
-# jobs:
+jobs:
 #   build:
 #     runs-on: ubuntu-latest
 #     permissions: 
