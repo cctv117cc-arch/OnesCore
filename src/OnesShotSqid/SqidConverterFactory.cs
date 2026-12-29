@@ -29,6 +29,9 @@ public class SqidConverterFactory : JsonConverterFactory
             || typeToConvert == typeof(int[]);
     }
 
+
+    
+
     public override JsonConverter? CreateConverter(Type typeToConvert, JsonSerializerOptions options)
     {
         if (typeToConvert == typeof(int))
